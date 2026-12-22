@@ -265,7 +265,10 @@ hub_con |>
     horizon == 2
   ) |>
   collect_hub()
-#> # A tibble: 69 × 9
+#> # A model_out_tbl: 69 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [1] hub-baseline
+#> # Task IDs:        origin_date, target, horizon, location, age_group
 #>    model_id     origin_date target        horizon location age_group output_type
 #>  * <chr>        <date>      <chr>           <int> <chr>    <chr>     <chr>      
 #>  1 hub-baseline 2022-10-08  wk inc flu h…       2 US       NA        quantile   
@@ -286,7 +289,10 @@ mod_out_con |>
     horizon == 2
   ) |>
   collect_hub()
-#> # A tibble: 69 × 8
+#> # A model_out_tbl: 69 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [1] hub-baseline
+#> # Task IDs:        origin_date, target, horizon, location
 #>    model_id origin_date target horizon location output_type output_type_id value
 #>  * <chr>    <date>      <chr>    <int> <chr>    <chr>                <dbl> <int>
 #>  1 hub-bas… 2022-10-08  wk in…       2 US       quantile             0.01    135

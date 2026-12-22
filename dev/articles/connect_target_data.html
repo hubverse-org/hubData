@@ -298,18 +298,18 @@ data:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html" class="external-link">collect</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 44 × 4</span></span></span>
-<span><span class="co">#&gt;    target_end_date target       location observation</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2022-10-22      flu_hosp_inc 01               141</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2022-10-22      flu_hosp_inc US              <span style="text-decoration: underline;">2</span>380</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022-10-29      flu_hosp_inc 01               262</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2022-10-29      flu_hosp_inc US              <span style="text-decoration: underline;">4</span>353</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2022-11-05      flu_hosp_inc 01               360</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2022-11-05      flu_hosp_inc US              <span style="text-decoration: underline;">6</span>571</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2022-11-12      flu_hosp_inc 01               303</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2022-11-12      flu_hosp_inc US              <span style="text-decoration: underline;">8</span>848</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2022-11-19      flu_hosp_inc 01               226</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2022-11-19      flu_hosp_inc US             <span style="text-decoration: underline;">11</span>427</span></span>
+<span><span class="co">#&gt;    target_end_date target        location observation</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2022-10-22      flu_hosp_rate 01             2.78 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2022-10-22      flu_hosp_rate US             0.716</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022-10-29      flu_hosp_rate 01             5.17 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2022-10-29      flu_hosp_rate US             1.31 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2022-11-05      flu_hosp_rate 01             7.11 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2022-11-05      flu_hosp_rate US             1.98 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2022-11-12      flu_hosp_rate 01             5.98 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2022-11-12      flu_hosp_rate US             2.66 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2022-11-19      flu_hosp_rate 01             4.46 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2022-11-19      flu_hosp_rate US             3.44 </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 34 more rows</span></span></span></code></pre></div>
 </div>
 </div>
@@ -404,25 +404,25 @@ For <code>pmf</code> or <code>cdf</code> output types,
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 19 × 6</span></span></span>
 <span><span class="co">#&gt;    target_end_date target       location output_type output_type_id oracle_value</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2022-12-31      flu_hosp_ra… US       cdf         1                         0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2022-12-31      flu_hosp_ra… US       cdf         2                         0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022-12-31      flu_hosp_ra… US       cdf         3                         0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2022-12-31      flu_hosp_ra… US       cdf         4                         0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2022-12-31      flu_hosp_ra… US       cdf         5                         0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2022-12-31      flu_hosp_ra… US       cdf         6                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2022-12-31      flu_hosp_ra… US       cdf         7                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2022-12-31      flu_hosp_ra… US       cdf         8                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2022-12-31      flu_hosp_ra… US       cdf         9                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2022-12-31      flu_hosp_ra… US       cdf         10                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> 2022-12-31      flu_hosp_ra… US       cdf         11                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> 2022-12-31      flu_hosp_ra… US       cdf         12                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> 2022-12-31      flu_hosp_ra… US       pmf         low                       0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> 2022-12-31      flu_hosp_ra… US       pmf         moderate                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> 2022-12-31      flu_hosp_ra… US       pmf         high                      1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> 2022-12-31      flu_hosp_ra… US       pmf         very high                 0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> 2022-12-31      flu_hosp_inc US       mean        <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> 2022-12-31      flu_hosp_inc US       sample      <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> 2022-12-31      flu_hosp_inc US       quantile    <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2022-12-31      flu_hosp_inc US       mean        <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2022-12-31      flu_hosp_ra… US       cdf         1                         0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022-12-31      flu_hosp_ra… US       cdf         2                         0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2022-12-31      flu_hosp_ra… US       cdf         3                         0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2022-12-31      flu_hosp_ra… US       cdf         4                         0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2022-12-31      flu_hosp_ra… US       cdf         5                         0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2022-12-31      flu_hosp_ra… US       cdf         6                         1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2022-12-31      flu_hosp_ra… US       cdf         7                         1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2022-12-31      flu_hosp_ra… US       cdf         8                         1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2022-12-31      flu_hosp_ra… US       cdf         9                         1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> 2022-12-31      flu_hosp_ra… US       cdf         10                        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> 2022-12-31      flu_hosp_ra… US       cdf         11                        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> 2022-12-31      flu_hosp_ra… US       cdf         12                        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> 2022-12-31      flu_hosp_ra… US       pmf         low                       0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> 2022-12-31      flu_hosp_ra… US       pmf         moderate                  0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> 2022-12-31      flu_hosp_ra… US       pmf         high                      1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> 2022-12-31      flu_hosp_ra… US       pmf         very high                 0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> 2022-12-31      flu_hosp_inc US       quantile    <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> 2022-12-31      flu_hosp_inc US       sample      <span style="color: #BB0000;">NA</span>                    <span style="text-decoration: underline;">19</span>369</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -447,7 +447,10 @@ outputs and collecting predictions:</p>
 <span>  <span class="fu"><a href="../reference/collect_hub.html">collect_hub</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">model_data</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 132 × 9</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A model_out_tbl: 132 × 9</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Output types:    [1] quantile</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Task IDs:        location, reference_date, horizon, target_end_date, target</span></span></span>
 <span><span class="co">#&gt;    model_id   location reference_date horizon target_end_date target output_type</span></span>
 <span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   </span></span>
@@ -510,7 +513,11 @@ category or threshold being predicted.</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">comparison</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 132 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A model_out_tbl: 132 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Output types:    [1] quantile</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Task IDs:        location, reference_date, horizon, target_end_date, target,</span></span></span>
+<span><span class="co"><span style="color: #949494;">#&gt; #   oracle_value</span></span></span>
 <span><span class="co">#&gt;    model_id   location reference_date horizon target_end_date target output_type</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   </span></span>
@@ -539,7 +546,10 @@ forecasts).</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Model data without target_end_date</span></span>
 <span><span class="va">model_data_horizon</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 132 × 8</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A model_out_tbl: 132 × 8</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Output types:    [1] quantile</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Task IDs:        location, reference_date, horizon, target</span></span></span>
 <span><span class="co">#&gt;    model_id    location reference_date horizon target output_type output_type_id</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         </span></span>
@@ -565,7 +575,10 @@ with target data:</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">model_data_horizon</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 132 × 9</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A model_out_tbl: 132 × 9</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Output types:    [1] quantile</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Task IDs:        location, reference_date, horizon, target, target_end_date</span></span></span>
 <span><span class="co">#&gt;    model_id    location reference_date horizon target output_type output_type_id</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         </span></span>
@@ -591,7 +604,11 @@ with target data:</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">comparison_horizon</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 132 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A model_out_tbl: 132 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Output types:    [1] quantile</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Task IDs:        location, reference_date, horizon, target, target_end_date,</span></span></span>
+<span><span class="co"><span style="color: #949494;">#&gt; #   oracle_value</span></span></span>
 <span><span class="co">#&gt;    model_id    location reference_date horizon target output_type output_type_id</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         </span></span>

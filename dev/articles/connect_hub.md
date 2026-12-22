@@ -243,16 +243,16 @@ hub_con |>
 #> # A tibble: 276 × 8
 #>    forecast_date horizon target        location output_type output_type_id value
 #>    <date>          <int> <chr>         <chr>    <chr>       <chr>          <dbl>
-#>  1 2023-04-24          1 wk ahead inc… US       quantile    0.01               0
-#>  2 2023-04-24          1 wk ahead inc… US       quantile    0.025              0
-#>  3 2023-04-24          1 wk ahead inc… US       quantile    0.05               0
-#>  4 2023-04-24          1 wk ahead inc… US       quantile    0.1              281
-#>  5 2023-04-24          1 wk ahead inc… US       quantile    0.15             600
-#>  6 2023-04-24          1 wk ahead inc… US       quantile    0.2              717
-#>  7 2023-04-24          1 wk ahead inc… US       quantile    0.25             817
-#>  8 2023-04-24          1 wk ahead inc… US       quantile    0.3              877
-#>  9 2023-04-24          1 wk ahead inc… US       quantile    0.35             913
-#> 10 2023-04-24          1 wk ahead inc… US       quantile    0.4              965
+#>  1 2023-05-01          1 wk ahead inc… US       quantile    0.01               0
+#>  2 2023-05-01          1 wk ahead inc… US       quantile    0.025              0
+#>  3 2023-05-01          1 wk ahead inc… US       quantile    0.05               0
+#>  4 2023-05-01          1 wk ahead inc… US       quantile    0.1              193
+#>  5 2023-05-01          1 wk ahead inc… US       quantile    0.15             495
+#>  6 2023-05-01          1 wk ahead inc… US       quantile    0.2              618
+#>  7 2023-05-01          1 wk ahead inc… US       quantile    0.25             717
+#>  8 2023-05-01          1 wk ahead inc… US       quantile    0.3              774
+#>  9 2023-05-01          1 wk ahead inc… US       quantile    0.35             822
+#> 10 2023-05-01          1 wk ahead inc… US       quantile    0.4              857
 #> # ℹ 266 more rows
 #> # ℹ 1 more variable: model_id <chr>
 ```
@@ -277,7 +277,10 @@ tbl <- hub_con |>
   hubData::collect_hub()
 
 tbl
-#> # A tibble: 276 × 8
+#> # A model_out_tbl: 276 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [2] hub-baseline, hub-ensemble
+#> # Task IDs:        forecast_date, horizon, target, location
 #>    model_id     forecast_date horizon target location output_type output_type_id
 #>  * <chr>        <date>          <int> <chr>  <chr>    <chr>       <chr>         
 #>  1 hub-baseline 2023-04-24          1 wk ah… US       quantile    0.01          
@@ -306,19 +309,22 @@ Accessing data from hubs in the cloud is exactly the same:
 hub_con_cloud |>
   dplyr::filter(output_type == "quantile", location == "US") |>
   hubData::collect_hub()
-#> # A tibble: 230 × 9
-#>    model_id     origin_date target        horizon location age_group output_type
-#>  * <chr>        <date>      <chr>           <int> <chr>    <chr>     <chr>      
-#>  1 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  2 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  3 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  4 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  5 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  6 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  7 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  8 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#>  9 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
-#> 10 hub-baseline 2022-10-08  wk inc flu h…       1 US       NA        quantile   
+#> # A model_out_tbl: 230 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [2] team1-goodmodel, hub-baseline
+#> # Task IDs:        origin_date, target, horizon, location, age_group
+#>    model_id        origin_date target     horizon location age_group output_type
+#>  * <chr>           <date>      <chr>        <int> <chr>    <chr>     <chr>      
+#>  1 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  2 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  3 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  4 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  5 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  6 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  7 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  8 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#>  9 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
+#> 10 team1-goodmodel 2022-10-08  wk inc fl…       1 US       NA        quantile   
 #> # ℹ 220 more rows
 #> # ℹ 2 more variables: output_type_id <dbl>, value <int>
 ```
@@ -359,19 +365,22 @@ hub_con |>
   dplyr::filter(output_type == "quantile", location == "US") |>
   hubData::collect_hub() |>
   dplyr::filter(forecast_date == max(forecast_date))
-#> # A tibble: 92 × 8
+#> # A model_out_tbl: 92 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [2] hub-baseline, hub-ensemble
+#> # Task IDs:        forecast_date, horizon, target, location
 #>    model_id     forecast_date horizon target location output_type output_type_id
 #>    <chr>        <date>          <int> <chr>  <chr>    <chr>       <chr>         
-#>  1 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.01          
-#>  2 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.025         
-#>  3 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.05          
-#>  4 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.1           
-#>  5 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.15          
-#>  6 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.2           
-#>  7 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.25          
-#>  8 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.3           
-#>  9 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.35          
-#> 10 hub-ensemble 2023-05-08          1 wk ah… US       quantile    0.4           
+#>  1 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.01          
+#>  2 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.025         
+#>  3 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.05          
+#>  4 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.1           
+#>  5 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.15          
+#>  6 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.2           
+#>  7 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.25          
+#>  8 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.3           
+#>  9 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.35          
+#> 10 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.4           
 #> # ℹ 82 more rows
 #> # ℹ 1 more variable: value <dbl>
 ```
@@ -397,7 +406,10 @@ hub_con |>
     forecast_date == last_forecast
   ) |>
   hubData::collect_hub()
-#> # A tibble: 92 × 8
+#> # A model_out_tbl: 92 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [2] hub-baseline, hub-ensemble
+#> # Task IDs:        forecast_date, horizon, target, location
 #>    model_id     forecast_date horizon target location output_type output_type_id
 #>  * <chr>        <date>          <int> <chr>  <chr>    <chr>       <chr>         
 #>  1 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.01          
@@ -438,14 +450,17 @@ hub_con |>
   ) |>
   hubData::collect_hub()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpKA2g7K/duckdb
+#> ℹ /tmp/RtmphzhhUI/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> # A tibble: 92 × 8
+#> # A model_out_tbl: 92 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [2] hub-baseline, hub-ensemble
+#> # Task IDs:        forecast_date, horizon, target, location
 #>    model_id     forecast_date horizon target location output_type output_type_id
 #>  * <chr>        <date>          <int> <chr>  <chr>    <chr>       <chr>         
 #>  1 hub-baseline 2023-05-08          1 wk ah… US       quantile    0.01          
@@ -517,19 +532,22 @@ hubs:
 mod_out_con |>
   dplyr::filter(output_type == "quantile", location == "US") |>
   hubData::collect_hub()
-#> # A tibble: 138 × 8
+#> # A model_out_tbl: 138 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [2] hub-baseline, team1-goodmodel
+#> # Task IDs:        origin_date, target, horizon, location
 #>    model_id origin_date target horizon location output_type output_type_id value
 #>  * <chr>    <date>      <chr>    <int> <chr>    <chr>                <dbl> <int>
-#>  1 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.01    135
-#>  2 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.025   137
-#>  3 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.05    139
-#>  4 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.1     140
-#>  5 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.15    141
-#>  6 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.2     141
-#>  7 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.25    142
-#>  8 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.3     143
-#>  9 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.35    144
-#> 10 hub-bas… 2022-10-01  wk in…       1 US       quantile             0.4     145
+#>  1 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.01    135
+#>  2 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.025   137
+#>  3 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.05    139
+#>  4 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.1     140
+#>  5 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.15    141
+#>  6 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.2     141
+#>  7 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.25    142
+#>  8 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.3     143
+#>  9 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.35    144
+#> 10 hub-bas… 2022-10-08  wk in…       1 US       quantile             0.4     145
 #> # ℹ 128 more rows
 ```
 

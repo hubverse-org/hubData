@@ -222,18 +222,18 @@ ts_con |>
   ) |>
   collect()
 #> # A tibble: 44 × 4
-#>    target_end_date target       location observation
-#>    <date>          <chr>        <chr>          <dbl>
-#>  1 2022-10-22      flu_hosp_inc 01               141
-#>  2 2022-10-22      flu_hosp_inc US              2380
-#>  3 2022-10-29      flu_hosp_inc 01               262
-#>  4 2022-10-29      flu_hosp_inc US              4353
-#>  5 2022-11-05      flu_hosp_inc 01               360
-#>  6 2022-11-05      flu_hosp_inc US              6571
-#>  7 2022-11-12      flu_hosp_inc 01               303
-#>  8 2022-11-12      flu_hosp_inc US              8848
-#>  9 2022-11-19      flu_hosp_inc 01               226
-#> 10 2022-11-19      flu_hosp_inc US             11427
+#>    target_end_date target        location observation
+#>    <date>          <chr>         <chr>          <dbl>
+#>  1 2022-10-22      flu_hosp_rate 01             2.78 
+#>  2 2022-10-22      flu_hosp_rate US             0.716
+#>  3 2022-10-29      flu_hosp_rate 01             5.17 
+#>  4 2022-10-29      flu_hosp_rate US             1.31 
+#>  5 2022-11-05      flu_hosp_rate 01             7.11 
+#>  6 2022-11-05      flu_hosp_rate US             1.98 
+#>  7 2022-11-12      flu_hosp_rate 01             5.98 
+#>  8 2022-11-12      flu_hosp_rate US             2.66 
+#>  9 2022-11-19      flu_hosp_rate 01             4.46 
+#> 10 2022-11-19      flu_hosp_rate US             3.44 
 #> # ℹ 34 more rows
 ```
 
@@ -341,25 +341,25 @@ oo_con |>
 #> # A tibble: 19 × 6
 #>    target_end_date target       location output_type output_type_id oracle_value
 #>    <date>          <chr>        <chr>    <chr>       <chr>                 <dbl>
-#>  1 2022-12-31      flu_hosp_ra… US       cdf         1                         0
-#>  2 2022-12-31      flu_hosp_ra… US       cdf         2                         0
-#>  3 2022-12-31      flu_hosp_ra… US       cdf         3                         0
-#>  4 2022-12-31      flu_hosp_ra… US       cdf         4                         0
-#>  5 2022-12-31      flu_hosp_ra… US       cdf         5                         0
-#>  6 2022-12-31      flu_hosp_ra… US       cdf         6                         1
-#>  7 2022-12-31      flu_hosp_ra… US       cdf         7                         1
-#>  8 2022-12-31      flu_hosp_ra… US       cdf         8                         1
-#>  9 2022-12-31      flu_hosp_ra… US       cdf         9                         1
-#> 10 2022-12-31      flu_hosp_ra… US       cdf         10                        1
-#> 11 2022-12-31      flu_hosp_ra… US       cdf         11                        1
-#> 12 2022-12-31      flu_hosp_ra… US       cdf         12                        1
-#> 13 2022-12-31      flu_hosp_ra… US       pmf         low                       0
-#> 14 2022-12-31      flu_hosp_ra… US       pmf         moderate                  0
-#> 15 2022-12-31      flu_hosp_ra… US       pmf         high                      1
-#> 16 2022-12-31      flu_hosp_ra… US       pmf         very high                 0
-#> 17 2022-12-31      flu_hosp_inc US       mean        NA                    19369
-#> 18 2022-12-31      flu_hosp_inc US       sample      NA                    19369
-#> 19 2022-12-31      flu_hosp_inc US       quantile    NA                    19369
+#>  1 2022-12-31      flu_hosp_inc US       mean        NA                    19369
+#>  2 2022-12-31      flu_hosp_ra… US       cdf         1                         0
+#>  3 2022-12-31      flu_hosp_ra… US       cdf         2                         0
+#>  4 2022-12-31      flu_hosp_ra… US       cdf         3                         0
+#>  5 2022-12-31      flu_hosp_ra… US       cdf         4                         0
+#>  6 2022-12-31      flu_hosp_ra… US       cdf         5                         0
+#>  7 2022-12-31      flu_hosp_ra… US       cdf         6                         1
+#>  8 2022-12-31      flu_hosp_ra… US       cdf         7                         1
+#>  9 2022-12-31      flu_hosp_ra… US       cdf         8                         1
+#> 10 2022-12-31      flu_hosp_ra… US       cdf         9                         1
+#> 11 2022-12-31      flu_hosp_ra… US       cdf         10                        1
+#> 12 2022-12-31      flu_hosp_ra… US       cdf         11                        1
+#> 13 2022-12-31      flu_hosp_ra… US       cdf         12                        1
+#> 14 2022-12-31      flu_hosp_ra… US       pmf         low                       0
+#> 15 2022-12-31      flu_hosp_ra… US       pmf         moderate                  0
+#> 16 2022-12-31      flu_hosp_ra… US       pmf         high                      1
+#> 17 2022-12-31      flu_hosp_ra… US       pmf         very high                 0
+#> 18 2022-12-31      flu_hosp_inc US       quantile    NA                    19369
+#> 19 2022-12-31      flu_hosp_inc US       sample      NA                    19369
 ```
 
 ## Working with target data
@@ -384,7 +384,10 @@ model_data <- hub_con |>
   collect_hub()
 
 model_data
-#> # A tibble: 132 × 9
+#> # A model_out_tbl: 132 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target_end_date, target
 #>    model_id   location reference_date horizon target_end_date target output_type
 #>  * <chr>      <chr>    <date>           <int> <date>          <chr>  <chr>      
 #>  1 Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   
@@ -455,7 +458,11 @@ comparison <- model_data |>
   )
 
 comparison
-#> # A tibble: 132 × 10
+#> # A model_out_tbl: 132 × 10
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target_end_date, target,
+#> #   oracle_value
 #>    model_id   location reference_date horizon target_end_date target output_type
 #>    <chr>      <chr>    <date>           <int> <date>          <chr>  <chr>      
 #>  1 Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   
@@ -486,7 +493,10 @@ date. In these cases, the target end date is often calculated as
 
 # Model data without target_end_date
 model_data_horizon
-#> # A tibble: 132 × 8
+#> # A model_out_tbl: 132 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         
@@ -516,7 +526,10 @@ model_data_horizon <- model_data_horizon |>
   )
 
 model_data_horizon
-#> # A tibble: 132 × 9
+#> # A model_out_tbl: 132 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target, target_end_date
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         
@@ -546,7 +559,11 @@ comparison_horizon <- model_data_horizon |>
   )
 
 comparison_horizon
-#> # A tibble: 132 × 10
+#> # A model_out_tbl: 132 × 10
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target, target_end_date,
+#> #   oracle_value
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         
