@@ -40,7 +40,10 @@ hub_path <- system.file("testhubs/simple", package = "hubUtils")
 hub_con <- connect_hub(hub_path)
 # Collect all data in a hub
 hub_con |> collect_hub()
-#> # A tibble: 599 × 9
+#> # A model_out_tbl: 599 × 9
+#> # Output types:    [2] mean, quantile
+#> # Models:          [2] hub-baseline, team1-goodmodel
+#> # Task IDs:        origin_date, target, horizon, location, age_group
 #>    model_id     origin_date target        horizon location age_group output_type
 #>  * <chr>        <date>      <chr>           <int> <chr>    <chr>     <chr>      
 #>  1 hub-baseline 2022-10-01  wk inc flu h…       1 US       NA        mean       
@@ -59,7 +62,10 @@ hub_con |> collect_hub()
 hub_con |>
   dplyr::filter(is.na(output_type_id)) |>
   collect_hub()
-#> # A tibble: 1 × 9
+#> # A model_out_tbl: 1 × 9
+#> # Output types:    [1] mean
+#> # Models:          [1] hub-baseline
+#> # Task IDs:        origin_date, target, horizon, location, age_group
 #>   model_id     origin_date target         horizon location age_group output_type
 #> * <chr>        <date>      <chr>            <int> <chr>    <chr>     <chr>      
 #> 1 hub-baseline 2022-10-01  wk inc flu ho…       1 US       NA        mean       
@@ -67,7 +73,10 @@ hub_con |>
 # Pass arguments to as_model_out_tbl()
 dplyr::filter(hub_con, is.na(output_type_id)) |>
   collect_hub(remove_empty = TRUE)
-#> # A tibble: 1 × 8
+#> # A model_out_tbl: 1 × 8
+#> # Output types:    [1] mean
+#> # Models:          [1] hub-baseline
+#> # Task IDs:        origin_date, target, horizon, location
 #>   model_id  origin_date target horizon location output_type output_type_id value
 #> * <chr>     <date>      <chr>    <int> <chr>    <chr>                <dbl> <int>
 #> 1 hub-base… 2022-10-01  wk in…       1 US       mean                    NA   150

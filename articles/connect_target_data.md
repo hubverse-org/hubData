@@ -358,8 +358,8 @@ oo_con |>
 #> 15 2022-12-31      flu_hosp_ra… US       cdf         10                        1
 #> 16 2022-12-31      flu_hosp_ra… US       cdf         11                        1
 #> 17 2022-12-31      flu_hosp_ra… US       cdf         12                        1
-#> 18 2022-12-31      flu_hosp_inc US       quantile    NA                    19369
-#> 19 2022-12-31      flu_hosp_inc US       sample      NA                    19369
+#> 18 2022-12-31      flu_hosp_inc US       sample      NA                    19369
+#> 19 2022-12-31      flu_hosp_inc US       quantile    NA                    19369
 ```
 
 ## Working with target data
@@ -384,7 +384,10 @@ model_data <- hub_con |>
   collect_hub()
 
 model_data
-#> # A tibble: 132 × 9
+#> # A model_out_tbl: 132 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target_end_date, target
 #>    model_id   location reference_date horizon target_end_date target output_type
 #>  * <chr>      <chr>    <date>           <int> <date>          <chr>  <chr>      
 #>  1 Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   
@@ -455,7 +458,11 @@ comparison <- model_data |>
   )
 
 comparison
-#> # A tibble: 132 × 10
+#> # A model_out_tbl: 132 × 10
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target_end_date, target,
+#> #   oracle_value
 #>    model_id   location reference_date horizon target_end_date target output_type
 #>    <chr>      <chr>    <date>           <int> <date>          <chr>  <chr>      
 #>  1 Flusight-… US       2022-10-22           1 2022-10-29      flu_h… quantile   
@@ -486,7 +493,10 @@ date. In these cases, the target end date is often calculated as
 
 # Model data without target_end_date
 model_data_horizon
-#> # A tibble: 132 × 8
+#> # A model_out_tbl: 132 × 8
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         
@@ -516,7 +526,10 @@ model_data_horizon <- model_data_horizon |>
   )
 
 model_data_horizon
-#> # A tibble: 132 × 9
+#> # A model_out_tbl: 132 × 9
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target, target_end_date
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         
@@ -546,7 +559,11 @@ comparison_horizon <- model_data_horizon |>
   )
 
 comparison_horizon
-#> # A tibble: 132 × 10
+#> # A model_out_tbl: 132 × 10
+#> # Output types:    [1] quantile
+#> # Models:          [3] Flusight-base, MOBS-GLEAM_FLUH, PSI-DICE
+#> # Task IDs:        location, reference_date, horizon, target, target_end_date,
+#> #   oracle_value
 #>    model_id    location reference_date horizon target output_type output_type_id
 #>    <chr>       <chr>    <date>           <int> <chr>  <chr>       <chr>         
 #>  1 Flusight-b… US       2022-10-22           1 flu_h… quantile    0.025         

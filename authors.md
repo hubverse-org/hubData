@@ -22,16 +22,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/hubverse-org/hubData/blob/v2.2.3/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/hubverse-org/hubData/blob/main/DESCRIPTION)
 
 Krystalli A (2026). *hubData: Tools for accessing and working with
-hubverse data*. R package version 2.2.3,
+hubverse data*. R package version 2.3.0,
 <https://hubverse-org.github.io/hubData>.
 
     @Manual{,
       title = {hubData: Tools for accessing and working with hubverse data},
       author = {Anna Krystalli},
       year = {2026},
-      note = {R package version 2.2.3},
+      note = {R package version 2.3.0},
       url = {https://hubverse-org.github.io/hubData},
     }

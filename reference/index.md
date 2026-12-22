@@ -19,7 +19,8 @@ Functions for collecting data from hub connections
 - [`collect_hub()`](https://hubverse-org.github.io/hubData/reference/collect_hub.md)
   : Collect Hub model output data
 - [`collect_zoltar()`](https://hubverse-org.github.io/hubData/reference/collect_zoltar.md)
-  : Load forecasts from zoltardata.com in hubverse format
+  **\[defunct\]** : Load forecasts from zoltardata.com in hubverse
+  format
 
 ## Schema Creation and Management
 
