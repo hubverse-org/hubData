@@ -35,8 +35,7 @@ Imports:
     purrr,
     rlang,
     stringr,
-    tibble,
-    zoltr (>= 1.0.1)
+    tibble
 Suggests:
     covr,
     curl,
@@ -48,7 +47,6 @@ Suggests:
     hubAdmin (>= 1.9.0),
     jsonlite,
     knitr,
-    mockery,
     rmarkdown,
     testthat (>= 3.3.0),
     withr
