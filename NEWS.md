@@ -1,3 +1,5 @@
+# hubData (development version)
+
 # hubData 2.3.0
 
 * `collect_zoltar()` is now defunct and errors when called, because Zoltar (zoltardata.com) has been retired. hubData no longer depends on the `zoltr` package, which has been archived on CRAN (#173).
