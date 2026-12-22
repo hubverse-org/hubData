@@ -2,6 +2,8 @@
 
 ## hubData (development version)
 
+## hubData 2.3.0
+
 - [`collect_zoltar()`](https://hubverse-org.github.io/hubData/dev/reference/collect_zoltar.md)
   is now defunct and errors when called, because Zoltar (zoltardata.com)
   has been retired. hubData no longer depends on the `zoltr` package,
