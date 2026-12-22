@@ -16,75 +16,25 @@ collect_zoltar(
 )
 }
 \arguments{
-\item{project_name}{A string naming the Zoltar project to load forecasts from. Assumes the host is zoltardata.com .}
+\item{project_name}{A string naming the Zoltar project to load forecasts from.}
 
-\item{models}{A character vector that specifies the models to query. Must be model abbreviations. Defaults to NULL,
-which queries all models in the project.}
+\item{models}{A character vector of model abbreviations to query.}
 
-\item{timezeros}{A character vector that specifies the timezeros to query. Must be yyyy-mm-dd format. Defaults to
-NULL, which queries all timezeros in the project.}
+\item{timezeros}{A character vector of timezeros to query, in yyyy-mm-dd
+format.}
 
-\item{units}{A character vector that specifies the units to query. Must be unit abbreviations. Defaults to NULL,
-which queries all units in the project.}
+\item{units}{A character vector of unit abbreviations to query.}
 
-\item{targets}{A character vector that specifies the targets to query. Must be target names. Defaults to NULL,
-which queries all targets in the project.}
+\item{targets}{A character vector of target names to query.}
 
-\item{types}{A character vector that specifies the forecast types to query. Choices are "bin", "point", "sample",
-"quantile", "mean", and "median". Defaults to NULL, which queries all types in the project. Note: While Zoltar
-supports "named" and "mode" forecasts, this function ignores them.}
+\item{types}{A character vector of forecast types to query.}
 
-\item{as_of}{A datetime string that specifies the forecast version. The datetime must include timezone information
-for disambiguation, without which the query will fail. The datatime parsing function used below (\code{base::strftime})
-is extremely lenient when it comes to formatting, so please exercise caution. Defaults to NULL to load the latest
-version.}
+\item{as_of}{A datetime string that specifies the forecast version.}
 
-\item{point_output_type}{A string that specifies how to convert zoltar \code{point} forecast data to hubverse output type.
-Must be either "median" or "mean". Defaults to "median".}
-}
-\value{
-A hubverse model_out_tbl containing the following columns: "model_id", "timezero", "season", "unit",
-"horizon", "target", "output_type", "output_type_id", and "value".
+\item{point_output_type}{A string that specifies how to convert Zoltar
+\code{point} forecast data to a hubverse output type.}
 }
 \description{
-\code{collect_zoltar} retrieves data from a \href{https://zoltardata.com/}{zoltardata.com} project and
-transforms it from Zoltar's native download format into a hubverse one. Zoltar (documentation
-\href{https://docs.zoltardata.com/}{here}) is a pre-hubverse research project that implements a repository of model
-forecast results, including tools to administer, query, and visualize uploaded data, along with R and Python APIs to
-access data programmatically (\href{https://github.com/reichlab/zoltr/}{zoltr} and
-\href{https://github.com/reichlab/zoltpy/}{zoltpy}, respectively.) (This hubData function is itself implemented using
-the zoltr package.)
-}
-\details{
-Zoltar's data model differs from that of the hubverse in a few important ways. While Zoltar's model has the
-concepts of unit, target, and timezero, hubverse projects have hub-configurable columns, which makes the mapping
-from the former to the latter imperfect. In particular, Zoltar units translate roughly to hubverse task IDs, Zoltar
-targets include both the target outcome and numeric horizon in the target name, and Zoltar timezeros map to round
-ids. Finally, Zoltar's forecast types differ from those of the hubverse. Whereas Zoltar has seven types (bin,
-named, point, sample, quantile, mean, median, and mode), the hubverse has six (cdf, mean, median, pmf, quantile,
-sample), only some of which overlap.
-
-Additional notes:
-\itemize{
-\item Requires the user to have a Zoltar account (use the \href{https://zoltardata.com/about}{Zoltar contact page}
-to request one).
-\item Requires \code{Z_USERNAME} and \code{Z_PASSWORD} environment vars to be set to those of the user's Zoltar account.
-\item While Zoltar supports "named" and "mode" forecasts, this function ignores them.
-\item Rows with non-numeric values are ignored.
-\item This function removes numeric_horizon mentions from zoltar target names. Target names can contain a maximum of
-one numeric_horizon. Example: "1 wk ahead inc case" -> "wk ahead inc case".
-\item Querying a large number of rows may cause errors, so we recommend providing one or more filtering arguments
-(e.g., models, timezeros, etc.) to limit the result.
-}
-}
-\examples{
-\dontrun{
-df <- collect_zoltar("Docs Example Project")
-df <-
-  collect_zoltar("Docs Example Project", models = c("docs_mod"),
-                        timezeros = c("2011-10-16"), units = c("loc1", "loc3"),
-                        targets = c("pct next week", "cases next week"), types = c("point"),
-                        as_of = NULL, point_output_type = "mean")
-}
-
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Zoltar (zoltardata.com) has been retired,
+so there is no longer a service for \code{collect_zoltar()} to retrieve data from.
 }
