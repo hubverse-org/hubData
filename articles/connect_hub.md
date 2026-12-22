@@ -450,7 +450,7 @@ hub_con |>
   ) |>
   hubData::collect_hub()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmpd4UNsN/duckdb
+#> ℹ /tmp/RtmpUWKRvL/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
